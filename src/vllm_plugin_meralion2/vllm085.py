@@ -35,6 +35,7 @@ from vllm.multimodal.profiling import BaseDummyInputsBuilder
 from vllm.sequence import IntermediateTensors
 from vllm.model_executor.models.interfaces import (
     MultiModalEmbeddings,
+    SupportsLoRA,
     SupportsMultiModal,
     SupportsPP,
 )
@@ -230,8 +231,13 @@ class MERaLiON2MultiModalProcessor(BaseMultiModalProcessor[MERaLiON2ProcessingIn
     info=MERaLiON2ProcessingInfo,
     dummy_inputs=MERaLiON2DummyInputsBuilder,
 )
-class MERaLiON2ForConditionalGeneration(nn.Module, SupportsMultiModal, SupportsPP):
+class MERaLiON2ForConditionalGeneration(nn.Module, SupportsMultiModal, SupportsLoRA, SupportsPP):
     """vLLM model implementation for MERaLiON2 with audio and text support."""
+
+    packed_modules_mapping = {
+        "qkv_proj": ["q_proj", "k_proj", "v_proj"],
+        "gate_up_proj": ["gate_proj", "up_proj"],
+    }
 
     def __init__(self, *, vllm_config: VllmConfig, prefix: str = ""):
         super().__init__()
