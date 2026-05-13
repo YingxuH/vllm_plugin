@@ -1,6 +1,51 @@
 # CHANGELOG
 
 
+## v0.2.1 (2026-05-13)
+
+### Bug Fixes
+
+- Enable LoRA adapter support for MERaLiON2
+  ([`a649fe2`](https://github.com/YingxuH/vllm_plugin/commit/a649fe287cb86e217d70f8ad4c5c11c2d6dcada9))
+
+The model class was missing the vLLM SupportsLoRA interface, which silently prevented LoRA adapters
+  from being applied at inference time.
+
+- Import and inherit SupportsLoRA in MERaLiON2ForConditionalGeneration - Add packed_modules_mapping
+  matching the Gemma2 text decoder layout - Verified on vLLM 0.8.5, 0.9.0, and 0.10.0
+
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
+
+### Continuous Integration
+
+- Enable CI checks on release/0.2.x branch
+  ([`0ee27eb`](https://github.com/YingxuH/vllm_plugin/commit/0ee27ebd7ea23aaa6312a7ebf5d0f2b1d029e820))
+
+- Add release/0.2.x to trigger branches for security, dependency-audit, dependency-review, codeql,
+  and version-matrix-smoke workflows - Add test_lora_support.py to version-matrix smoke test suite
+
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
+
+- Enable semantic-release on release branches
+  ([`b897469`](https://github.com/YingxuH/vllm_plugin/commit/b897469329d699ec9618db329bfcf5d77c905c52))
+
+- Remove single-branch config, add multi-branch support for main and release/0.2.x in pyproject.toml
+  - Revert version to 0.2.0 so semantic-release can bump to 0.2.1
+
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
+
+### Testing
+
+- Add LoRA unit tests and switch Tamil eval to filtered dataset
+  ([`fe687ca`](https://github.com/YingxuH/vllm_plugin/commit/fe687ca8dc12df1848e4e8be19f6fd447c7f564f))
+
+- Add test_lora_support.py with 9 tests covering SupportsLoRA interface, packed_modules_mapping, and
+  vllm010 inheritance - Switch Tamil ASR eval from ytb_asr_batch3_tamil to
+  ytb_asr_batch3_tamil_filtered for cleaner benchmarks
+
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
+
+
 ## v0.2.0 (2026-02-25)
 
 ### Bug Fixes
