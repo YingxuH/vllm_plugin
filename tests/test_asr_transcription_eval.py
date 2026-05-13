@@ -41,7 +41,7 @@ DEFAULT_DATASETS = [
     "ytb_asr_batch2",
     "ytb_asr_batch3_chinese",
     "ytb_asr_batch3_malay",
-    "ytb_asr_batch3_tamil",
+    "ytb_asr_batch3_tamil_filtered",
 ]
 
 DEFAULT_DATASETS_WER = {
@@ -51,7 +51,7 @@ DEFAULT_DATASETS_WER = {
     "ytb_asr_batch2": 0.15,
     "ytb_asr_batch3_chinese": 0.2,
     "ytb_asr_batch3_malay": 0.2,
-    "ytb_asr_batch3_tamil": 0.7,
+    "ytb_asr_batch3_tamil_filtered": 0.7,
 }
 
 
