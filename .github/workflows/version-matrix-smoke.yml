@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - release/0.2.x
 
 permissions:
   contents: read
@@ -44,4 +45,5 @@ jobs:
           pytest -q \
             tests/test_model_registration.py \
             tests/test_version_compatibility.py \
-            tests/test_multimodal_processing.py
+            tests/test_multimodal_processing.py \
+            tests/test_lora_support.py
